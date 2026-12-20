@@ -9,6 +9,13 @@ const router = createRouter({
       component: () => import('@/views/auth/Login.vue')
     },
     {
+      path: '/assistant-patiente',
+      alias: '/assistant',
+      name: 'assistant-patiente',
+      component: () => import('@/views/Assistant.vue'),
+      meta: { requiresAuth: true, role: 'patiente' }
+    },
+    {
       path: '/dashboard-admin',
       name: 'dashboard-admin',
       component: () => import('@/views/admin/AccueilAdmin.vue'),

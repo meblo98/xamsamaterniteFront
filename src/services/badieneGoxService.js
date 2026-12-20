@@ -2,13 +2,8 @@ import apiClient from './api';
 
 export default {
   async getBadieneGoxes() {
-    try {
-      const response = await apiClient.get('/badiene-gox');
-      return response.data;
-    } catch (error) {
-      // console.error('Erreur lors de la récupération des badiene-goxes :', error);
-      // throw error;
-    }
+    const response = await apiClient.get('/badiene-gox');
+    return response.data;
   },
   async getBadieneGox(id) {
     try {

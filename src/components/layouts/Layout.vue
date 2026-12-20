@@ -60,6 +60,11 @@
           <li>
             <router-link to="/campagne-patiente">🔈 Campagnes</router-link>
           </li>
+          <li>
+            <router-link to="/assistant-patiente"
+              ><i class="fas fa-comments"></i> Assistant IA</router-link
+            >
+          </li>
         </ul>
 
         <ul v-if="role === 'sage-femme'">
@@ -95,7 +100,7 @@
       </nav>
     </aside>
     <!-- Overlay -->
-    <div class="overlay"></div>
+    <div class="overlay" @click="toggleMenu"></div>
 
     <!-- Main Content -->
     <div class="main-content">
@@ -115,119 +120,80 @@
           </svg>
         </label>
 
-        <div class="search-bar">
-          <!-- <input type="text" placeholder="Rechercher quelque chose" />
-          <i class="fi fi-br-search"></i> -->
+        <div class="header-context">
+          <span>{{ roleLabel }}</span>
+          <strong>{{ pageTitle }}</strong>
         </div>
-        <!-- User Profile Icons -->
+
         <div class="user-profile">
-          <i class="fi fi-rr-settings" @click="openSettings"></i>
-          <!-- <i class="fas fa-bell"></i> -->
-          <li class="nav-item dropdown">
-            <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
-              <i class="fas fa-bell"></i>
-              <span class="badge bg-primary badge-number">4</span> </a
-            ><!-- End Notification Icon -->
-
-            <ul
-              class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications"
+          <div class="notification-menu">
+            <button
+              type="button"
+              class="header-action"
+              aria-label="Notifications"
+              aria-haspopup="menu"
+              :aria-expanded="notificationMenuOpen"
+              @click="toggleNotificationMenu"
             >
-              <li class="dropdown-header">
-                Vous avez 4 nouvelles notifications
-                <a href="#"
-                  ><span class="badge rounded-pill bg-primary p-2 ms-2"
-                    >Voir tous</span
-                  ></a
-                >
-              </li>
-              <li>
-                <hr class="dropdown-divider" />
-              </li>
-
-              <li class="notification-item">
-                <i class="bi bi-exclamation-circle text-warning"></i>
-                <div>
-                  <h4>Lorem Ipsum</h4>
-                  <p>Quae dolorem earum veritatis oditseno</p>
-                  <p>Il y a 30 min.</p>
-                </div>
-              </li>
-
-              <li>
-                <hr class="dropdown-divider" />
-              </li>
-
-              <li class="notification-item">
-                <i class="bi bi-x-circle text-danger"></i>
-                <div>
-                  <h4>Atque rerum nesciunt</h4>
-                  <p>Quae dolorem earum veritatis oditseno</p>
-                  <p>Il y a 1 h</p>
-                </div>
-              </li>
-
-              <li>
-                <hr class="dropdown-divider" />
-              </li>
-
-              <li class="notification-item">
-                <i class="bi bi-check-circle text-success"></i>
-                <div>
-                  <h4>Sit rerum fuga</h4>
-                  <p>Quae dolorem earum veritatis oditseno</p>
-                  <p>Il y a 2 h</p>
-                </div>
-              </li>
-
-              <li>
-                <hr class="dropdown-divider" />
-              </li>
-
-              <li class="notification-item">
-                <i class="bi bi-info-circle text-primary"></i>
-                <div>
-                  <h4>Dicta reprehenderit</h4>
-                  <p>Quae dolorem earum veritatis oditseno</p>
-                  <p>4Il y a 4 h</p>
-                </div>
-              </li>
-
-              <li>
-                <hr class="dropdown-divider" />
-              </li>
-              <li class="dropdown-footer">
-                <a href="#">Afficher toutes les notifications</a>
-              </li>
-            </ul>
-            <!-- End Notification Dropdown Items -->
-          </li>
-          <!-- End Notification Nav -->
-
-          <!-- <img :src="`https://certif.lomouhamedelbachir.simplonfabriques.com/storage//${userData.photo}`" alt="User Image" /> -->
-          <img :src="imageUrl" alt="User Image" />
-          <div class="dropdown">
-            <button class="dropdown-toggle" @click="toggleDropdown">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="1em"
-                height="1em"
-                viewBox="0 0 15 15"
-              >
-                <path fill="black" d="M7.5 12L0 4h15z" />
-              </svg>
+              <font-awesome-icon :icon="faBell" />
             </button>
-            <ul class="dropdown-menu">
-              <li>
-                <a href="#" @click="openSettings"
-                  ><i class="fi fi-rr-settings"></i>Paramètres</a
-                >
-              </li>
-              <li>
-                <a href="#" @click.prevent="logout">
-                  <i class="fi fi-br-sign-out-alt"></i>Déconnexion
-                </a>
-              </li>
-            </ul>
+            <div
+              v-if="notificationMenuOpen"
+              class="notification-dropdown"
+              role="menu"
+            >
+              <header>
+                <strong>Notifications</strong>
+                <small>Aucune nouvelle notification</small>
+              </header>
+              <div class="notification-empty">
+                <font-awesome-icon :icon="faBellSlash" />
+                <span>Vous êtes à jour.</span>
+                <small>Les nouvelles notifications apparaîtront ici.</small>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="header-action"
+            aria-label="Paramètres"
+            title="Paramètres"
+            @click="openSettings"
+          >
+            <font-awesome-icon :icon="faGear" />
+          </button>
+
+          <div class="profile-menu">
+            <button
+              type="button"
+              class="profile-trigger"
+              aria-haspopup="menu"
+              :aria-expanded="profileMenuOpen"
+              @click="toggleProfileMenu"
+            >
+              <img
+                :src="imageUrl || defaultAvatar"
+                alt="Photo de profil"
+                @error="imageUrl = defaultAvatar"
+              />
+              <span>
+                <strong>{{ displayName }}</strong>
+                <small>{{ roleLabel }}</small>
+              </span>
+              <font-awesome-icon :icon="faChevronDown" />
+            </button>
+
+            <div v-if="profileMenuOpen" class="profile-dropdown" role="menu">
+              <button type="button" role="menuitem" @click="openSettings">
+                <font-awesome-icon :icon="faGear" />
+                <span><strong>Paramètres</strong><small>Modifier mon profil</small></span>
+              </button>
+              <button type="button" role="menuitem" @click="logout">
+                <font-awesome-icon :icon="faRightFromBracket" />
+                <span><strong>Déconnexion</strong><small>Fermer la session</small></span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -237,41 +203,159 @@
         <slot></slot>
       </main>
     </div>
+
+    <nav
+      class="mobile-nav"
+      aria-label="Navigation mobile"
+      :style="{ '--mobile-nav-count': mobileItems.length }"
+    >
+      <router-link
+        v-for="item in mobileItems"
+        :key="item.to"
+        :to="item.to"
+        :class="{ 'mobile-nav-main': item.main }"
+      >
+        <font-awesome-icon :icon="item.icon" />
+        <span>{{ item.label }}</span>
+      </router-link>
+    </nav>
   </div>
 </template>
 
 <script>
 import authService from "@/services/authService";
 import urlImage from "@/services/imageUrl";
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import {
+  faBullhorn,
+  faBell,
+  faBellSlash,
+  faCalendar,
+  faChild,
+  faClipboardList,
+  faComments,
+  faGear,
+  faChevronDown,
+  faHome,
+  faHospital,
+  faLightbulb,
+  faPersonPregnant,
+  faRightFromBracket,
+  faUser,
+  faUserNurse,
+} from "@fortawesome/free-solid-svg-icons";
 
 export default {
   name: "Layout",
+  components: {
+    FontAwesomeIcon,
+  },
   data() {
     return {
       isOpen: false, // Sidebar starts closed on mobile
       userRole: "", // Store the user's role
       profileImage: "", // Store the profile image URL
       userData: {}, // Store the user data
+      profileMenuOpen: false,
+      notificationMenuOpen: false,
+      imageUrl: "",
+      faChevronDown,
+      faBell,
+      faBellSlash,
+      faGear,
+      faRightFromBracket,
+      defaultAvatar:
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%23ede8ff'/%3E%3Ccircle cx='50' cy='40' r='18' fill='%236932f9'/%3E%3Cpath d='M20 90c3-21 15-31 30-31s27 10 30 31' fill='%236932f9'/%3E%3C/svg%3E",
     };
   },
   computed: {
     role() {
       return localStorage.getItem("role");
     },
+    roleLabel() {
+      return {
+        admin: "Administrateur",
+        patiente: "Patiente",
+        "sage-femme": "Sage-femme",
+        "badiene-gox": "Badiène Gox",
+      }[this.role] || "Utilisateur";
+    },
+    displayName() {
+      return (
+        [this.userData?.prenom, this.userData?.nom].filter(Boolean).join(" ") ||
+        this.roleLabel
+      );
+    },
+    pageTitle() {
+      return this.$route.meta.title || "SamaSanté";
+    },
+    mobileItems() {
+      const menus = {
+        admin: [
+          { to: "/dashboard-admin", icon: faHome, label: "Accueil" },
+          { to: "/structure", icon: faHospital, label: "Structures" },
+          { to: "/listeVisite-admin", icon: faClipboardList, label: "Visites" },
+          { to: "/listeSageFemme-admin", icon: faUserNurse, label: "Sages-femmes" },
+          { to: "/settings", icon: faUser, label: "Profil" },
+        ],
+        patiente: [
+          { to: "/dashboard-patiente", icon: faHome, label: "Accueil" },
+          { to: "/rv-patiente", icon: faCalendar, label: "Rendez-vous" },
+          { to: "/conseil-patiente", icon: faLightbulb, label: "Conseils" },
+          { to: "/assistant-patiente", icon: faComments, label: "IA", main: true },
+          { to: "/settings", icon: faUser, label: "Profil" },
+        ],
+        "sage-femme": [
+          { to: "/dashboard-sage-femme", icon: faHome, label: "Accueil" },
+          { to: "/patiente-sage-femme", icon: faPersonPregnant, label: "Patientes" },
+          { to: "/badiene-sage-femme", icon: faUserNurse, label: "Badiènes" },
+          { to: "/enfant-sage-femme", icon: faChild, label: "Enfants" },
+          { to: "/settings", icon: faUser, label: "Profil" },
+        ],
+        "badiene-gox": [
+          { to: "/dashboard-badiene-gox", icon: faHome, label: "Accueil" },
+          { to: "/patiente-badiene-gox", icon: faPersonPregnant, label: "Patientes" },
+          { to: "/campagne-badiene-gox", icon: faBullhorn, label: "Campagnes" },
+          { to: "/settings", icon: faUser, label: "Profil" },
+        ],
+      };
+
+      return menus[this.role] || [];
+    },
   },
   mounted() {
     this.fetchProfile();
+    document.addEventListener("click", this.closeHeaderMenus);
+  },
+  beforeUnmount() {
+    document.removeEventListener("click", this.closeHeaderMenus);
   },
   methods: {
     logout() {
       // Supprimer le token de l'utilisateur
       localStorage.removeItem("token");
+      localStorage.removeItem("role");
+      localStorage.removeItem("user");
       // Faire la redirection vers la racine
       this.$router.push({ name: "login" });
     },
-    toggleDropdown() {
-      const dropdownMenu = document.querySelector(".dropdown-menu");
-      dropdownMenu.style.display === "block" ? "none" : "block";
+    toggleProfileMenu(event) {
+      event.stopPropagation();
+      this.profileMenuOpen = !this.profileMenuOpen;
+      this.notificationMenuOpen = false;
+    },
+    toggleNotificationMenu(event) {
+      event.stopPropagation();
+      this.notificationMenuOpen = !this.notificationMenuOpen;
+      this.profileMenuOpen = false;
+    },
+    closeHeaderMenus(event) {
+      if (!event.target.closest(".profile-menu")) {
+        this.profileMenuOpen = false;
+      }
+      if (!event.target.closest(".notification-menu")) {
+        this.notificationMenuOpen = false;
+      }
     },
     toggleMenu() {
       this.isOpen = !this.isOpen;
@@ -286,6 +370,7 @@ export default {
         const userData = response.user;
 
         if (userData) {
+          this.userData = userData;
           this.imageUrl = urlImage + `${userData.photo}`; // Défini imageUrl ici
         }
       } catch (error) {
@@ -361,6 +446,7 @@ export default {
   background-color: #ffffff;
   transition: left 0.3s ease;
   position: relative;
+  box-shadow: 4px 0 24px rgba(31, 41, 55, 0.08);
 }
 .badge-number {
   position: absolute;
@@ -466,8 +552,340 @@ export default {
   margin: 15px 0;
 }
 
+.menu ul li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 12px;
+  padding: 12px 14px;
+  color: #4b5563;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.menu ul li a:hover,
+.menu ul li a.router-link-active {
+  color: #5b32f3;
+  background: #f1edff;
+}
+
+.main-content {
+  background: #f7f8fc;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.header {
+  box-shadow: 0 2px 18px rgba(31, 41, 55, 0.06);
+}
+
+.header-context {
+  display: grid;
+  min-width: 0;
+}
+.header-context span {
+  color: #8a91a3;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.header-context strong {
+  overflow: hidden;
+  color: #24176b;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.header-action {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ebe8f3;
+  border-radius: 12px;
+  color: #6932f9;
+  background: #ffffff;
+  cursor: pointer;
+}
+.header-action:hover {
+  background: #f1edff;
+}
+.profile-menu {
+  position: relative;
+}
+.notification-menu {
+  position: relative;
+}
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 300px;
+  overflow: hidden;
+  border: 1px solid #ebe8f3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(31, 41, 55, 0.16);
+}
+.notification-dropdown header {
+  display: grid;
+  padding: 1rem;
+  border-bottom: 1px solid #eceaf2;
+}
+.notification-dropdown header strong {
+  color: #24176b;
+}
+.notification-dropdown header small {
+  color: #8990a1;
+}
+.notification-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1.75rem 1rem;
+  color: #8990a1;
+  text-align: center;
+}
+.notification-empty svg {
+  margin-bottom: 0.35rem;
+  color: #b7b0c9;
+  font-size: 1.8rem;
+}
+.notification-empty span {
+  color: #4b5563;
+  font-weight: 600;
+}
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 210px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #ebe8f3;
+  border-radius: 14px;
+  color: #4b5563;
+  background: #ffffff;
+  cursor: pointer;
+}
+.profile-trigger:hover {
+  border-color: #d8d0f5;
+  background: #fcfbff;
+}
+.profile-trigger img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.profile-trigger > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.profile-trigger strong,
+.profile-trigger small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-trigger strong {
+  color: #24176b;
+  font-size: 0.88rem;
+}
+.profile-trigger small {
+  color: #8990a1;
+  font-size: 0.72rem;
+}
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 240px;
+  overflow: hidden;
+  padding: 0.45rem;
+  border: 1px solid #ebe8f3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(31, 41, 55, 0.16);
+}
+.profile-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  color: #4b5563;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-dropdown button:hover {
+  color: #6932f9;
+  background: #f1edff;
+}
+.profile-dropdown button > span {
+  display: grid;
+}
+.profile-dropdown small {
+  color: #8990a1;
+}
+
 /* Responsive Styles for Mobile (max-width: 768px) */
 @media (max-width: 768px) {
+  .sidebar,
+  .overlay,
+  .header .toggle {
+    display: none;
+  }
+
+  .header {
+    margin-left: 0;
+  }
+
+  .header-context {
+    display: none;
+  }
+
+  .header-action {
+    display: none;
+  }
+
+  .notification-menu .header-action {
+    display: grid;
+  }
+
+  .user-profile {
+    gap: 0.45rem;
+  }
+
+  .profile-trigger {
+    min-width: 0;
+    padding: 0.35rem;
+    border: 0;
+  }
+
+  .profile-trigger > span {
+    display: none;
+  }
+
+  .profile-trigger > svg {
+    display: block;
+    width: 0.72rem;
+    height: 0.72rem;
+  }
+
+  .profile-trigger img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .profile-dropdown {
+    position: fixed;
+    top: 66px;
+    right: 12px;
+    width: min(240px, calc(100vw - 24px));
+  }
+
+  .notification-dropdown {
+    position: fixed;
+    top: 66px;
+    right: 12px;
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 12px 12px 96px;
+  }
+
+  .main {
+    margin-top: 82px;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(var(--mobile-nav-count, 5), 1fr);
+    align-items: end;
+    padding: 8px 6px max(8px, env(safe-area-inset-bottom));
+    border: 1px solid rgba(105, 50, 249, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 35px rgba(31, 41, 55, 0.18);
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-nav a {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 7px 2px;
+    color: #737b8c;
+    font-size: 0.68rem;
+    text-decoration: none;
+  }
+
+  .mobile-nav svg {
+    font-size: 1.15rem;
+  }
+
+  .mobile-nav span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-nav a.router-link-active {
+    color: #6932f9;
+  }
+
+  .mobile-nav a.mobile-nav-main {
+    position: relative;
+    top: -12px;
+    width: 58px;
+    height: 58px;
+    justify-self: center;
+    place-content: center;
+    border: 5px solid #f7f8fc;
+    border-radius: 50%;
+    color: white;
+    background: #6932f9;
+    box-shadow: 0 8px 20px rgba(105, 50, 249, 0.32);
+  }
+
+  .mobile-nav a.mobile-nav-main span {
+    display: none;
+  }
+
+  .mobile-nav a.mobile-nav-main svg {
+    font-size: 1.35rem;
+  }
+
+  .mobile-nav a.mobile-nav-main.router-link-active {
+    color: white;
+    background: #5425df;
+  }
+
   /* Layout for Small Screens */
   .layout {
     flex-direction: column;

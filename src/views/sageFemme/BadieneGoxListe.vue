@@ -1,5 +1,7 @@
 <template>
   <Layout>
+    <p v-if="loadError" class="alert alert-danger">{{ loadError }}</p>
+
     <!-- Si aucune donnée n'est trouvée -->
     <div v-if="allData.length === 0">
       <button
@@ -212,6 +214,7 @@ export default {
       currentPage: 1,
       totalItems: 0,
       itemsPerPage: 10,
+      loadError: "",
     };
   },
   mounted() {
@@ -219,6 +222,7 @@ export default {
   },
   methods: {
     async getBadienes() {
+      this.loadError = "";
       try {
         const response = await badieneGoxService.getBadieneGoxes();
         if (
@@ -238,6 +242,9 @@ export default {
           this.getPatientsPaginated();
         }
       } catch (error) {
+        this.loadError =
+          error.response?.data?.error ||
+          "Impossible de charger la liste des Badiène Gox.";
         console.error(
           "Erreur lors de la récupération des Badiene Gox :",
           error

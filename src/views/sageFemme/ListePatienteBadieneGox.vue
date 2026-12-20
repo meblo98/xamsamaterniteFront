@@ -117,7 +117,7 @@ const ACTION_DELETE = "delete";
           label: "Badiene Gox",
           type: "select",
           options: [],
-          required: true,
+          required: false,
         },
         {
           name: "email",

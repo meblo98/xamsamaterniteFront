@@ -9,6 +9,7 @@
           v-for="video in adviceVideos"
           :key="video.id"
           :image="video.image"
+          :description="video.description"
         ></AdviceVideo>
       </div>
     </section>
@@ -55,8 +56,9 @@
         try {
           // Appel à la méthode getConseils du service conseilService
           const response = await conseilService.getConseils();
-          // Stockage des conseils dans le tableau adviceVideos
-          this.adviceVideos = response.mes_conseils; // Stocker les conseils dans le data
+          this.adviceVideos = Array.isArray(response)
+            ? response
+            : response.mes_conseils || [];
         } catch (error) {
           // Gestion des erreurs
           console.error('Erreur lors de la récupération des conseils:', error);

@@ -1,98 +1,173 @@
 <template>
-<section id="card1" class="card">
-  <img src="/src/assets/images/campagne.jpg" alt="Advice Video">
+  <article class="advice-card">
+    <div class="advice-media">
+      <img
+        :src="resolvedImage"
+        :alt="title || 'Conseil santé'"
+        @error="handleImageError"
+      />
+      <span>Conseil santé</span>
+    </div>
 
-  <div class="card__content">
-    <p class="card__title">Lorem Ipsum</p>
-    <p class="card__description">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae
-      justo vel lorem tincidunt ultrices at non nunc. Donec in sapien viverra,
-      tincidunt augue id, efficitur massa.
-    </p>
-  </div>
-</section>
-
-
-  </template>
+    <div class="advice-content">
+      <h3>{{ displayTitle }}</h3>
+      <p>{{ displayDescription }}</p>
+      <footer>
+        <span>
+          <font-awesome-icon :icon="faShieldHeart" />
+          Information préventive
+        </span>
+        <font-awesome-icon :icon="faArrowRight" />
+      </footer>
+    </div>
+  </article>
+</template>
   
   <script>
+  import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+  import fallbackImage from "@/assets/images/campagne.jpg";
+  import {
+    faArrowRight,
+    faShieldHeart,
+  } from "@fortawesome/free-solid-svg-icons";
+
   export default {
     name: 'AdviceVideo',
+    components: {
+      FontAwesomeIcon,
+    },
     props: {
-      image: String
-    }
+      image: String,
+      title: String,
+      description: String,
+    },
+    data() {
+      return {
+        imageFailed: false,
+        faArrowRight,
+        faShieldHeart,
+      };
+    },
+    computed: {
+      resolvedImage() {
+        if (this.imageFailed) {
+          return fallbackImage;
+        }
+        if (!this.image) {
+          return fallbackImage;
+        }
+        if (/^https?:\/\//.test(this.image)) {
+          return this.image;
+        }
+        return `http://127.0.0.1:8000/storage/${this.image.replace(/^\/+/, "")}`;
+      },
+      displayTitle() {
+        if (this.title) {
+          return this.title;
+        }
+        return "Conseil de prévention";
+      },
+      displayDescription() {
+        return (
+          this.description ||
+          "Information sanitaire à consulter avec prudence."
+        );
+      },
+    },
+    methods: {
+      handleImageError() {
+        this.imageFailed = true;
+      },
+    },
   };
   </script>
   
-  <style scoped>
-section.card {
-  position: relative;
-  width: 350px;
-  height: 200px;
-  background-color: #474dc3;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+<style scoped>
+.advice-card {
   overflow: hidden;
-  perspective: 1000px;
-  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid #eceaf2;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.card svg {
-  fill: #333;
-  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  border-radius: 3px;
+.advice-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(31, 41, 55, 0.13);
 }
-.card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 16px #000000;
-  background-color: #474dc3;
-  color: #ffffff;
+.advice-media {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #ede8ff;
 }
-
-.card__content {
-  position: absolute;
-  top: 0;
-  left: 0;
+.advice-media img {
   width: 100%;
   height: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #474dc3;
-  transform: rotateX(-90deg);
-  transform-origin: bottom;
-  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  object-fit: cover;
+  transition: transform 0.35s ease;
 }
-
-.card:hover .card__content {
-  transform: rotateX(0deg);
+.advice-card:hover .advice-media img {
+  transform: scale(1.04);
 }
-
-.card__title {
+.advice-media span {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(36, 23, 107, 0.86);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+.advice-content {
+  padding: 1.15rem;
+}
+.advice-content h3 {
+  margin: 0 0 0.55rem;
+  color: #24176b;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.advice-content p {
+  display: -webkit-box;
   margin: 0;
-  padding-left: 5px;
-  font-size: 24px;
-  color: var(--white);
+  overflow: hidden;
+  color: #626a7a;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.advice-content footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #efedf4;
+  color: #6932f9;
+  font-size: 0.78rem;
   font-weight: 700;
 }
-
-.card:hover svg {
-  scale: 0;
+.advice-content footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
-
-.card__description {
-  margin: 10px 0 0;
-  font-size: 14px;
-  color: #ffffff;
-  line-height: 1.4;
-}
-/* Commands to change the shadows in dark mode
-@media (prefers-color-scheme: dark) {
-  .card:hover {
-  box-shadow: 0 8px 16px #000000;
+@media (max-width: 600px) {
+  .advice-card {
+    max-width: none;
   }
-}*/
-
-
-  </style>
+  .advice-media {
+    height: 175px;
+  }
+}
+</style>
   

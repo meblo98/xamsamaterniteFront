@@ -135,9 +135,8 @@
                   v-model="newPatiente.badien_gox_id"
                   class="form-control"
                   id="badien_gox_id"
-                  required
                 >
-                  <option value="">Sélectionnez une Badiene Gox</option>
+                  <option value="">Aucune Badiene Gox</option>
                   <option
                     v-for="badiene in badiene"
                     :key="badiene.id"
@@ -271,7 +270,7 @@ export default {
           label: "Badiene Gox",
           type: "select",
           options: [],
-          required: true,
+          required: false,
         },
         {
           name: "email",

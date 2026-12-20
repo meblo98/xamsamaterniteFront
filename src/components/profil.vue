@@ -21,6 +21,22 @@
               <input type="file" @change="handleFileUpload" />
             </div>
           </div>
+          <div v-if="role === 'patiente'" class="card ai-profile-card">
+            <div class="card-body">
+              <span class="ai-icon">IA</span>
+              <h2>Assistant santé</h2>
+              <p>
+                Posez vos questions sanitaires et obtenez des informations
+                préventives avec prudence.
+              </p>
+              <router-link
+                class="btn btn-primary"
+                to="/assistant-patiente"
+              >
+                Ouvrir l'assistant IA
+              </router-link>
+            </div>
+          </div>
         </div>
         <div class="col-xl-8">
           <!-- Account details card-->
@@ -146,6 +162,11 @@ export default {
       selectedFile: null, // Fichier sélectionné
     };
   },
+  computed: {
+    role() {
+      return localStorage.getItem("role");
+    },
+  },
 
   methods: {
     async fetchProfile() {
@@ -220,5 +241,28 @@ export default {
 }
 .card {
   box-shadow: 0 0.15rem 1.75rem 0 rgb(33 40 50 / 15%);
+}
+.ai-profile-card {
+  margin-top: 1.5rem;
+  border: 0;
+  background: linear-gradient(135deg, #f1edff, #ffffff);
+}
+.ai-profile-card h2 {
+  margin-top: 0.75rem;
+  color: #24176b;
+  font-size: 1.35rem;
+}
+.ai-profile-card p {
+  color: #5f6677;
+}
+.ai-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #6932f9;
+  color: white;
+  font-weight: 700;
 }
 </style>
