@@ -1,29 +1,120 @@
-# xamsamaterniteFront
+# SamaSanté Front
 
-This template should help get you started developing with Vue 3 in Vite.
+Application Vue 3 de la plateforme SamaSanté. Elle fournit des interfaces
+distinctes pour les administrateurs, sages-femmes, patientes et badiène gox,
+avec une interface d'assistant sanitaire.
 
-## Recommended IDE Setup
+## Stack
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Vue 3
+- Vite 5
+- Vue Router
+- Axios
+- Bootstrap 5
+- Chart.js / CanvasJS
+- FullCalendar
+- Font Awesome / Iconify
+- PWA via `vite-plugin-pwa`
 
-## Customize configuration
+## Prérequis
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+- Node.js 20 recommandé
+- npm
+- API Laravel `xamsamaterniteBack` démarrée
 
-## Project Setup
+## Installation
 
-```sh
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+Vite écoute sur `http://localhost:5173` et expose l'application sur le réseau
+grâce à `--host 0.0.0.0`.
 
-```sh
-npm run build
+## Configuration de l'API
+
+La base URL est actuellement codée en dur dans
+`src/services/api.js` :
+
+```js
+baseURL: 'http://127.0.0.1:8000/api'
+```
+
+Modifiez cette valeur pour pointer vers votre API Laravel. Le jeton JWT est lu
+dans `localStorage` sous la clé `token` lors du chargement du module Axios.
+
+Le service d'assistant appelle `POST /api/ai/chat` via le même client Axios.
+
+## Comptes et rôles
+
+Le routeur protège les pages avec le jeton `token` et le rôle stocké dans
+`localStorage` sous la clé `role`.
+
+- `admin`
+- `sage-femme`
+- `patiente`
+- `badiene-gox`
+
+La page `/` affiche la connexion. Les routes d'administration, sages-femmes,
+patientes et badiène gox sont séparées dans `src/router/index.js`.
+
+## Assistant sanitaire
+
+La page `/assistant-patiente` (alias `/assistant`) propose :
+
+- sélection de langue ;
+- saisie texte et reconnaissance vocale selon le navigateur ;
+- lecture vocale de la réponse ;
+- consentement explicite avant l'envoi ;
+- historique local optionnel dans `localStorage` ;
+- affichage des sources et des réponses urgentes.
+
+Le frontend envoie les données à l'API Laravel, qui relaie la requête vers le
+service IA. Il ne contacte pas Ollama directement.
+
+## Scripts
+
+```bash
+npm run dev      # serveur de développement Vite
+npm run build    # build de production dans dist/
+npm run preview  # prévisualisation du build
+```
+
+Le script `serve` est déclaré mais utilise `vue-cli-service`, qui n'est pas
+nécessaire au flux Vite principal.
+
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Le service expose le port `5173` et monte le dossier courant dans le conteneur.
+La configuration Compose définit `VITE_BASE_URL=/`, mais cette variable n'est
+pas utilisée pour changer l'URL de l'API.
+
+## PWA
+
+La configuration PWA se trouve dans `vite.config.js`. Elle génère un manifeste,
+enregistre le service worker et met en cache les ressources statiques ainsi que
+les appels `/api`. Le mode PWA est désactivé en développement.
+
+## Structure
+
+```text
+src/
+  assets/          Styles et ressources
+  components/      Composants réutilisés et layouts
+  router/          Routes et garde d'authentification
+  services/        Client Axios et service IA
+  views/
+    auth/          Connexion
+    admin/         Interfaces administrateur
+    sageFemme/     Interfaces sage-femme
+    patiente/      Interfaces patiente
+    badieneGox/    Interfaces badiène gox
+    Assistant.vue  Interface d'assistance sanitaire
+vite.config.js
+package.json
 ```
