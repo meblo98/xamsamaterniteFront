@@ -24,7 +24,7 @@ export default {
       const response = await apiClient.post('/consultations', data);
       return response.data;
     } catch (error) {
-      console.error('Erreur lors de la création de la consultation :', error);
+      void 0;
       throw error;
     }
   },
@@ -61,7 +61,7 @@ export default {
       const response = await apiClient.get(`/patients/${patienteId}/rendezvous`);
       return response.data; // Assure-toi que la réponse contient les données nécessaires
     } catch (error) {
-      console.error("Erreur lors de la récupération des rendez-vous :", error);
+      void 0;
       throw error; // Relance l'erreur pour gestion ultérieure
     }
   },

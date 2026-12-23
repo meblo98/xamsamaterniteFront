@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Installez les dépendances
-RUN npm install
+RUN npm ci
 
 # Copiez tous les fichiers de l'application
 COPY . .
@@ -20,4 +20,4 @@ RUN npm run build
 EXPOSE 5173
 
 # Démarrez l'application en mode développement
-CMD ["npm","run", "dev"]
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

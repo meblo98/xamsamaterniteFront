@@ -217,7 +217,7 @@ export default {
         const response = await structureService.getStructuresSante();
         this.structures = response.structures_sante;        
       } catch (error) {
-        console.error("Erreur lors de la récupération des structures :", error);
+        void 0;
       }
     },
     async addStructure() {
@@ -264,7 +264,7 @@ export default {
               timer: 1500
             });
           } catch (error) {
-            console.error("Erreur lors de la suppression de la structure :", error);
+            void 0;
             Swal.fire({
               title: 'Erreur lors de la suppression',
               text: 'Veuillez réessayer.',

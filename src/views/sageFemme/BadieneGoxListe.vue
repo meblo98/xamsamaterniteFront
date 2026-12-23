@@ -245,10 +245,7 @@ export default {
         this.loadError =
           error.response?.data?.error ||
           "Impossible de charger la liste des Badiène Gox.";
-        console.error(
-          "Erreur lors de la récupération des Badiene Gox :",
-          error
-        );
+        void 0;
       }
     },
 
@@ -297,7 +294,7 @@ export default {
           title: "Erreur lors de l'ajout",
           text: "Veuillez vérifier les données saisies.",
         });
-        console.error("Erreur lors de l'ajout:", error);
+        void 0;
       }
     },
     resetBadiene() {
@@ -320,10 +317,7 @@ export default {
           timer: 1000,
         });
       } catch (error) {
-        console.error(
-          "Erreur lors de la modification de la Badiene Gox :",
-          error
-        );
+        void 0;
         Swal.fire({
           title: "Erreur lors de la mise à jour de la Badiene Gox !",
           icon: "error",
@@ -350,10 +344,7 @@ export default {
               timer: 1000,
             });
           } catch (error) {
-            console.error(
-              "Erreur lors de la suppression de la Badiene Gox :",
-              error
-            );
+            void 0;
             Swal.fire({
               title: "Erreur lors de la suppression de la Badiene Gox !",
               icon: "error",

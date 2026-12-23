@@ -180,10 +180,10 @@ export default {
       try {
         const response = await visiteService.getVisites();
         this.visites = response.ListeVisites;
-        console.log(this.visites);
+        void 0;
         
       } catch (error) {
-        console.error("Erreur lors de la récupération des visites :", error);
+        void 0;
       }
     },
 
@@ -230,7 +230,7 @@ export default {
               timer: 1500
             });
           } catch (error) {
-            console.error("Erreur lors de la suppression de la visite :", error);
+            void 0;
             Swal.fire({
               title: 'Erreur lors de la suppression',
               text: 'Veuillez réessayer.',

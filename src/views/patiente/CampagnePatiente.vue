@@ -44,7 +44,7 @@ export default {
         const response = await campagneService.getCampagnes(); // L'URL de ton API
         this.campagnes = response; // Stockage des campagnes récupérées        
       } catch (error) {
-        console.error('Erreur lors de la récupération des campagnes :', error);
+        void 0;
       }
     },
  

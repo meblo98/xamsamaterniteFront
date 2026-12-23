@@ -181,7 +181,7 @@ const ACTION_DELETE = "delete";
             this.getPatientsPaginated();
           }
         } catch (error) {
-          console.error("Erreur lors de la récupération des patientes :", error);
+          void 0;
         }
       },
 
@@ -268,7 +268,7 @@ const ACTION_DELETE = "delete";
         });
         window.location.reload();
       } catch (error) {
-        console.error("Erreur lors de la modification de la patiente :", error);
+        void 0;
         Swal.fire({
           // Add sweet alert for error
           title: "Erreur lors de la mise à jour du patient !",
@@ -284,7 +284,7 @@ const ACTION_DELETE = "delete";
         this.badiene = response.Liste_BadieneGox;
         this.updateFormFields();
       } catch (error) {
-        console.error("Erreur lors de la récupération des badiene :", error);
+        void 0;
       }
     },
     updateFormFields() {

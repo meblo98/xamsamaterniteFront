@@ -65,7 +65,7 @@ export default {
         this.$forceUpdate();
    
       } catch (error) {
-        console.error("Erreur lors de la récupération des données de consultation:", error);
+        void 0;
       }
     }
   },

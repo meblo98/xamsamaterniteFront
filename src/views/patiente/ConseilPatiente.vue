@@ -61,7 +61,7 @@
             : response.mes_conseils || [];
         } catch (error) {
           // Gestion des erreurs
-          console.error('Erreur lors de la récupération des conseils:', error);
+          void 0;
         }
       },
     },

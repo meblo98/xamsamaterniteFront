@@ -107,6 +107,8 @@ import grossesseService from "@/services/grossesseService";
 import Table from "@/components/tableau.vue";
 import Swal from "sweetalert2";
 import BackButton from "@/components/BackButton.vue";
+import { loadProfilePhoto, releaseProfilePhoto } from "@/services/profilePhotoService";
+import defaultPatientAvatar from "@/assets/images/women.svg";
 
 const ACTION_VIEW = "view";
 const ACTION_EDIT = "edit";
@@ -162,6 +164,8 @@ export default {
       user: {},
       patiente: {},
       grossesses: [],
+      imageUrl: defaultPatientAvatar,
+      profilePhotoObjectUrl: null,
     };
   },
   props: {
@@ -173,6 +177,9 @@ export default {
   mounted() {
     this.getPatienteDetails();
   },
+  beforeUnmount() {
+    releaseProfilePhoto(this.profilePhotoObjectUrl);
+  },
   methods: {
     async getPatienteDetails() {
       try {
@@ -180,11 +187,14 @@ export default {
         this.patiente = response.patiente;
         this.user = this.patiente.user;
         this.grossesses = this.patiente.grossesses;
-        this.imageUrl = this.user.photo
-          ? `/images/${this.user.photo}`
-          : "/src/assets/images/women.svg";
+        if (this.user.photo) {
+          this.profilePhotoObjectUrl = await loadProfilePhoto(this.user.id);
+          this.imageUrl = this.profilePhotoObjectUrl;
+        } else {
+          this.imageUrl = defaultPatientAvatar;
+        }
       } catch (error) {
-        console.error("Erreur lors de la récupération des détails :", error);
+        this.imageUrl = defaultPatientAvatar;
       }
     },
     isDateValid(date) {
@@ -256,7 +266,7 @@ export default {
       window.location.reload();
 
     } catch (error) {
-      console.error("Erreur lors de la modification de la grossesse:", error);
+      void 0;
       Swal.fire({
         icon: "error",
         title: "Erreur",

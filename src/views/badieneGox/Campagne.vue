@@ -274,7 +274,7 @@ export default {
         });
         this.getCampagnes(); // Rechargez les campagnes
       } catch (error) {
-        console.error("Erreur lors de l'ajout de la campagne :", error);
+        void 0;
         Swal.fire({
           title: "Erreur lors de l'ajout de la campagne !",
           icon: "error",
@@ -311,7 +311,7 @@ export default {
           this.getCampagnesPaginated();
         }
       } catch (error) {
-        console.error("Erreur lors de la récupération des campagnes :", error);
+        void 0;
       }
     },
     handleTableAction({ action, row }) {
@@ -330,7 +330,7 @@ export default {
     async editCampagne(campagne) {
       
   if (!this.selectedFile) {
-    console.error("Aucun fichier sélectionné !");
+    void 0;
     return;
   }
   const campagneId = campagne.id;
@@ -352,7 +352,7 @@ export default {
       timer: 1000,
     });
   } catch (error) {
-    console.error("Erreur lors de la mise à jour de la campagne :", error);
+    void 0;
     Swal.fire({
       title: "Erreur lors de la mise à jour de la campagne !",
       icon: "error",
@@ -378,10 +378,7 @@ export default {
               timer: 1000,
             });
           } catch (error) {
-            console.error(
-              "Erreur lors de la suppression de la campagne :",
-              error
-            );
+            void 0;
             Swal.fire({
               title: "Erreur lors de la suppression de la campagne !",
               icon: "error",

@@ -14,3 +14,9 @@
   pas réellement en charge; fournir un message clair à l’utilisateur.
 - Utiliser `npm run build` avec une sortie temporaire si la vérification ne
   doit pas modifier `dist/`.
+- Utiliser `profilePhotoService` pour charger les photos via l’API authentifiée;
+  ne pas générer de lien vers `public/storage` pour un profil.
+- Ne pas journaliser d’erreurs Axios complètes; une configuration peut inclure
+  le JWT ou des données de requête.
+- Consulter `CONTRIBUTING.md` et la documentation transversale avant d’élargir
+  un parcours métier.

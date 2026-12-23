@@ -7,7 +7,7 @@ export default {
       return response;
 
     } catch (error) {
-      console.error('Erreur lors de la création de la patiente :', error);
+      void 0;
       throw error;
     }
   },

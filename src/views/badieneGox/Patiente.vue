@@ -64,7 +64,7 @@
       async getPatients() {
         try {
           const response = await patienteService.getPatientes();
-          console.log(response.Liste_des_patientes);
+          void 0;
           
           if (
             response &&
@@ -88,7 +88,7 @@
             this.getPatientsPaginated();
           }
         } catch (error) {
-          console.error("Erreur lors de la récupération des patientes :", error);
+          void 0;
         }
       },
       handleTableAction({ action, row }) {

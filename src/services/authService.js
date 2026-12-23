@@ -6,6 +6,18 @@ export default {
     return apiClient.post("/login", credentials);
   },
 
+  acceptInvitation(payload) {
+    return apiClient.post("/invitations/accept", payload);
+  },
+
+  requestPasswordReset(email) {
+    return apiClient.post("/password/forgot", { email });
+  },
+
+  resetPassword(payload) {
+    return apiClient.post("/password/reset", payload);
+  },
+
   //   deconnexion
   logout() {
     return apiClient.post("/logout");
@@ -13,13 +25,8 @@ export default {
 
 
   async profil(data) {
-    try {
-      const response = await apiClient.post("/profil", data);
-      return response.data;
-    } catch (error) {
-      // console.error(`Erreur lors de la mise à jour du profil :`, error);
-        // throw error;
-    }
+    const response = await apiClient.post("/profil", data);
+    return response.data;
   },
   async getUser(){
     try {

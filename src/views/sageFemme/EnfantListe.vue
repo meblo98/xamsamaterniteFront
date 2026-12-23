@@ -209,7 +209,7 @@ export default {
           text: `Accouchemet du ${accouchement.date}, Patiente: ${accouchement.grossesse.patiente.user.prenom} ${accouchement.grossesse.patiente.user.nom}`,
         }));
       } catch (error) {
-        console.error(error);
+        void 0;
       }
     },
     async getEnfants() {
@@ -232,7 +232,7 @@ export default {
           this.getEnfantsPaginated();
         }
       } catch (error) {
-        console.error("Erreur lors de la récupération des enfants :", error);
+        void 0;
       }
     },
     handleTableAction({ action, row }) {
@@ -266,7 +266,7 @@ export default {
         });
         window.location.reload();
       } catch (error) {
-        console.error("Erreur lors de l'ajout de l'enfant :", error);
+        void 0;
         Swal.fire({
           icon: "error",
           title: "Erreur",
@@ -287,7 +287,7 @@ export default {
         });
         window.location.reload();
       } catch (error) {
-        console.error("Erreur lors de la modification de l'enfant :", error);
+        void 0;
         Swal.fire({
           icon: "error",
           title: "Erreur",
@@ -306,7 +306,7 @@ export default {
           timer: 1500,
         });
       } catch (error) {
-        console.error("Erreur lors de la suppression de l'enfant :", error);
+        void 0;
         Swal.fire({
           icon: "error",
           title: "Erreur",

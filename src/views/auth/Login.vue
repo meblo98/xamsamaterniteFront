@@ -57,6 +57,9 @@
                 Se connecter
               </button>
             </div>
+            <p class="mt-3">
+              <router-link to="/forgot-password">Mot de passe oublié ?</router-link>
+            </p>
           </form>
         </div>
       </div>

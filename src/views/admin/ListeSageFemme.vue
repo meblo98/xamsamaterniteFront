@@ -347,10 +347,7 @@ export default {
         const response = await sageFemmeService.getSageFemmes();
         this.sageFemmes = response.sages_femmes; // Assurez-vous de récupérer le tableau à partir de la réponse
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des sages-femmes:",
-          error
-        );
+        void 0;
       }
     },
     async addSageFemme() {
@@ -407,7 +404,7 @@ export default {
               timer: 1500
             });
           } catch (error) {
-            console.error("Erreur lors de la suppression d'une sage-femme :", error);
+            void 0;
             Swal.fire({
               title: 'Erreur lors de la suppression d\'une sage-femme',
               text: 'Veuillez réessayer.',
@@ -420,7 +417,7 @@ export default {
   ,
     async editSageFemme(id) {
       if (!id) {
-    console.error("Erreur : l'ID de la sage-femme est manquant");
+    void 0;
     return;
   }
       try {
@@ -437,19 +434,13 @@ export default {
           this.editedSageFemme.matricule = sageFemme.matricule;
           this.editedSageFemme.structure_sante_id = sageFemme.structure_sante_id;
         } else {
-          console.error(
-            "Erreur lors de la récupération des données de la sage-femme :",
-            response
-          );
+          void 0;
         }
         // Ouvrir le modal
         const modal = new Modal(this.$refs.editSageFemme);
         modal.show();
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des données de la sage-femme :",
-          error
-        );
+        void 0;
       }
     },
     async updateSageFemme() {
@@ -477,7 +468,7 @@ export default {
         icon: 'error'
       });
     } else {
-      console.error("Erreur lors de la modification :", error);
+      void 0;
       Swal.fire({
         title: 'Erreur lors de la modification',
         text: 'Veuillez vérifier les informations et réessayer.',

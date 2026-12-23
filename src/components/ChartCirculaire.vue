@@ -78,7 +78,7 @@ export default {
         this.options.data[0].dataPoints = dataPoints;
         this.$forceUpdate();
       } catch (error) {
-        console.error("Erreur lors de la récupération des données des patientes :", error);
+        void 0;
       }
     }
   },

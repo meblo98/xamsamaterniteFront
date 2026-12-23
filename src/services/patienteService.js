@@ -24,7 +24,7 @@ export default {
       const response = await apiClient.get(`/patientes-badiene/${id}`)
       return response.data;
     } catch (error) {
-         console.error(`Erreur lors de la récupération des patientes:`, error);
+         void 0;
       throw error;
     }
   },
@@ -33,7 +33,7 @@ export default {
       const response = await apiClient.post('/patientes', data);
       return response;
     } catch (error) {
-      console.error('Erreur lors de la création de la patiente :', error);
+      void 0;
       throw error;
     }
   },
@@ -42,7 +42,7 @@ export default {
       const response = await apiClient.put(`/patientes/${id}`, data);
       return response;
     } catch (error) {
-      console.error(`Erreur lors de la mise à jour de la patiente avec l'id ${id} :`, error);
+      void 0;
       throw error;
     }
   },

@@ -6,7 +6,7 @@ export default {
       const response = await apiClient.get('/accouchements');
       return response.data;
     } catch (error) {
-      console.error('Erreur lors de la récupération des accouchements :', error);
+      void 0;
       throw error;
     }
   },
@@ -27,7 +27,7 @@ export default {
       return response;
       
     } catch (error) {
-      console.error('Erreur lors de la création de l\'accouchement :', error);
+      void 0;
       throw error;
     }
   },
@@ -36,7 +36,7 @@ export default {
       const response = await apiClient.put(`/accouchements/${id}`, data);
       return response;
     } catch (error) {
-      console.error(`Erreur lors de la mise à jour de l'accouchement avec l'id ${id} :`, error);
+      void 0;
       throw error;
     }
   },

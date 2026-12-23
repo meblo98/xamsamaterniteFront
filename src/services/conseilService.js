@@ -6,7 +6,7 @@ export default {
       const response = await apiClient.get('/conseils');
       return response.data;
     } catch (error) {
-      console.error('Erreur lors de la récupération des conseils :', error);
+      void 0;
       throw error;
     }
   },
@@ -28,13 +28,13 @@ export default {
     }
   },
   async createConseil(formData) {
-    console.log(formData);
+    void 0;
 
     try {
       const response = await apiClient.post('/conseils', formData);
       return response.data;
     } catch (error) {
-      console.error('Erreur lors de la création du conseil :', error);
+      void 0;
       throw error;
     }
   },
@@ -44,7 +44,7 @@ export default {
       const response = await apiClient.put(`/conseils/${id}`, data);
       return response.data;
     } catch (error) {
-      console.error(`Erreur lors de la mise à jour du conseil avec l'id ${id} :`, error);
+      void 0;
       throw error;
     }
   },

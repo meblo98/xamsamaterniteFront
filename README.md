@@ -25,12 +25,13 @@ avec une interface d'assistant sanitaire.
 ## Installation
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Vite écoute sur `http://localhost:5173` et expose l'application sur le réseau
-grâce à `--host 0.0.0.0`.
+Vite écoute sur `http://localhost:5173` sans exposer le serveur de
+développement au réseau local. Dans Compose, le port du conteneur est publié
+uniquement sur `127.0.0.1`.
 
 ## Configuration de l'API
 
@@ -41,10 +42,13 @@ La base URL est configurable avec `VITE_API_URL` (par exemple
 baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
 ```
 
-Modifiez cette valeur pour pointer vers votre API Laravel. Le jeton JWT est lu
-dans `localStorage` sous la clé `token` lors du chargement du module Axios.
+Copiez `.env.example` vers `.env.local` et modifiez cette valeur pour pointer
+vers l’API Laravel. Le client Axios relit le JWT stocké sous `token` au début
+de chaque requête.
 
 Le service d'assistant appelle `POST /api/ai/chat` via le même client Axios.
+Les photos privées utilisent ce client pour obtenir une réponse blob de la
+route Laravel authentifiée; le frontend ne construit pas de lien photo public.
 
 ## Comptes et rôles
 
@@ -58,6 +62,8 @@ Le routeur protège les pages avec le jeton `token` et le rôle stocké dans
 
 La page `/` affiche la connexion. Les routes d'administration, sages-femmes,
 patientes et badiène gox sont séparées dans `src/router/index.js`.
+Les parcours compte incluent `/activate-account`, `/forgot-password` et
+`/reset-password`.
 
 ## Assistant sanitaire
 
@@ -83,6 +89,10 @@ npm run preview  # prévisualisation du build
 
 Le script `serve` est déclaré mais utilise `vue-cli-service`, qui n'est pas
 nécessaire au flux Vite principal.
+
+Le build est le contrôle frontend automatisé disponible; une suite de tests
+unitaires reste à installer. Utilisez une sortie temporaire pour ne pas
+écraser `dist/` pendant les vérifications.
 
 ## Docker
 
@@ -118,3 +128,7 @@ src/
 vite.config.js
 package.json
 ```
+
+Les consignes de contribution se trouvent dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
+La documentation transversale est dans `../xamsamaterniteBack/docs/` lorsque
+les trois dépôts sont clonés côte à côte.

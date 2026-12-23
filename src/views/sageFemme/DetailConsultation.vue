@@ -55,7 +55,7 @@ export default {
             this.consultation = response;            
             this.type = response.visite;    
         }catch(error){
-            console.error(error);
+            void 0;
         }
     },  
   },
