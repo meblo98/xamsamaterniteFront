@@ -11,11 +11,21 @@ import './assets/style.css';
 import CanvasJSChart from '@canvasjs/vue-charts';
 import { registerSW } from 'virtual:pwa-register';
 
-registerSW({ immediate: true });
+async function bootstrap() {
+  if ('caches' in window) {
+    try {
+      await window.caches.delete('api-cache');
+    } catch {
+      // The app can still start when browser storage is unavailable.
+    }
+  }
 
-const app = createApp(App)
+  registerSW({ immediate: true });
 
-app.use(router)
+  const app = createApp(App);
+  app.use(router);
+  app.use(CanvasJSChart);
+  app.mount('#app');
+}
 
-app.mount('#app')
-app.use(CanvasJSChart);
+bootstrap();

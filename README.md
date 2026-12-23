@@ -34,11 +34,11 @@ grâce à `--host 0.0.0.0`.
 
 ## Configuration de l'API
 
-La base URL est actuellement codée en dur dans
-`src/services/api.js` :
+La base URL est configurable avec `VITE_API_URL` (par exemple
+`http://127.0.0.1:8000/api` en développement local) :
 
 ```js
-baseURL: 'http://127.0.0.1:8000/api'
+baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
 ```
 
 Modifiez cette valeur pour pointer vers votre API Laravel. Le jeton JWT est lu
@@ -66,8 +66,8 @@ La page `/assistant-patiente` (alias `/assistant`) propose :
 - sélection de langue ;
 - saisie texte et reconnaissance vocale selon le navigateur ;
 - lecture vocale de la réponse ;
-- consentement explicite avant l'envoi ;
-- historique local optionnel dans `localStorage` ;
+- consentement au traitement IA distinct de la conservation facultative de
+  l'historique local ;
 - affichage des sources et des réponses urgentes.
 
 Le frontend envoie les données à l'API Laravel, qui relaie la requête vers le
@@ -96,9 +96,9 @@ pas utilisée pour changer l'URL de l'API.
 
 ## PWA
 
-La configuration PWA se trouve dans `vite.config.js`. Elle génère un manifeste,
-enregistre le service worker et met en cache les ressources statiques ainsi que
-les appels `/api`. Le mode PWA est désactivé en développement.
+La configuration PWA se trouve dans `vite.config.js`. Elle génère un manifeste
+et met en cache les ressources statiques. Les réponses `/api` ne sont pas mises
+en cache. Le mode PWA est désactivé en développement.
 
 ## Structure
 
