@@ -234,10 +234,7 @@ export default {
         this.enfant = response;
         this.maman = response.accouchement.grossesse.patiente.user;
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des détails de l'enfant :",
-          error
-        );
+        void 0;
       }
     },
 
@@ -270,10 +267,7 @@ export default {
         
         }
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des vaccinations :",
-          error
-        );
+        void 0;
       }
     },
     handleTableAction({ action, row }) {
@@ -329,10 +323,7 @@ export default {
           timer: 1500,
         });
       } catch (error) {
-        console.error(
-          "Erreur lors de la modification de la vaccination :",
-          error
-        );
+        void 0;
       }
     },
 //     async deleteVaccination(vaccinationId) {

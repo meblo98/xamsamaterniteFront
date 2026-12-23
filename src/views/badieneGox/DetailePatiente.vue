@@ -87,7 +87,8 @@ import patienteService from "@/services/patienteService";
 import consultationService from "@/services/consultationService";
 import Table from "@/components/tableau.vue";
 import accouchementService from "@/services/accouchementService";
-import urlImage from "@/services/imageUrl";
+import { loadProfilePhoto, releaseProfilePhoto } from "@/services/profilePhotoService";
+import defaultPatientAvatar from "@/assets/images/women.svg";
 
 const ACTION_VIEW = "view";
 const ACTION_CLOSE = "close";
@@ -101,6 +102,8 @@ export default {
     return {
       accouchements: [],
       user: [],
+      imageUrl: defaultPatientAvatar,
+      profilePhotoObjectUrl: null,
       FormData: {},
       accouchementsColumns: [
         { label: "Date", field: "date" },
@@ -136,6 +139,9 @@ export default {
     this.getRendezVous();
     this.getAccouchements();
   },
+  beforeUnmount() {
+    releaseProfilePhoto(this.profilePhotoObjectUrl);
+  },
   methods: {
     closeModal() {
       this.$emit("close-modal");
@@ -145,12 +151,14 @@ export default {
         const response = await patienteService.getPatiente(this.id);
         this.patiente = response.patiente;
         this.user = this.patiente.user;
-        this.imageUrl = urlImage + `${this.user.photo}`; // Défini imageUrl ici
+        if (this.user.photo) {
+          this.profilePhotoObjectUrl = await loadProfilePhoto(this.user.id);
+          this.imageUrl = this.profilePhotoObjectUrl;
+        } else {
+          this.imageUrl = defaultPatientAvatar;
+        }
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des détails de la patiente :",
-          error
-        );
+        this.imageUrl = defaultPatientAvatar;
       }
     },
     async getConsultations() {
@@ -215,13 +223,10 @@ export default {
             visite_id: consultation.visite_id,
           }));
         } else {
-          console.log("Aucune consultation trouvée pour cette patiente.");
+          void 0;
         }
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des consultations :",
-          error
-        );
+        void 0;
       }
     },
 
@@ -249,13 +254,10 @@ export default {
             visite_id: rendezVous.visite_id,
           }));
         } else {
-          console.log("Aucun rendez-vous trouvé pour cette patiente.");
+          void 0;
         }
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des rendez-vous :",
-          error
-        );
+        void 0;
       }
     },
 
@@ -280,13 +282,10 @@ export default {
             id: accouchement.id,
           }));
         } else {
-          console.log("Aucun accouchement trouvé pour cette patiente.");
+          void 0;
         }
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des accouchements :",
-          error
-        );
+        void 0;
       }
     },
     handleAccouchementTableAction({ action, row }) {

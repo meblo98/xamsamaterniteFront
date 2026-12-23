@@ -15,10 +15,10 @@
               />
               <!-- Profile picture help block-->
               <div class="small font-italic text-muted mb-4">
-                JPG ou PNG d'une taille maximale de 5 Mo
+                JPG ou PNG d'une taille maximale de 2 Mo
               </div>
               <!-- Profile picture upload button-->
-              <input type="file" @change="handleFileUpload" />
+              <input type="file" accept="image/jpeg,image/png" @change="handleFileUpload" />
             </div>
           </div>
           <div v-if="role === 'patiente'" class="card ai-profile-card">
@@ -54,6 +54,18 @@
                       v-model="profile.prenom"
                       type="text"
                       placeholder="Entrez votre prénom"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="small mb-1" for="inputPasswordConfirmation"
+                      >Confirmer le nouveau mot de passe</label
+                    >
+                    <input
+                      class="form-control"
+                      id="inputPasswordConfirmation"
+                      v-model="profile.password_confirmation"
+                      type="password"
+                      autocomplete="new-password"
                     />
                   </div>
                   <div class="col-md-6">
@@ -141,7 +153,8 @@
 import authService from "@/services/authService";
 import Layout from "./layouts/Layout.vue";
 import Swal from "sweetalert2";
-import urlImage from "@/services/imageUrl";
+import { loadProfilePhoto, releaseProfilePhoto } from "@/services/profilePhotoService";
+import defaultAvatar from "@/assets/images/profil.jpeg";
 
 export default {
   components: {
@@ -157,10 +170,16 @@ export default {
         adresse: "",
         old_password: "",
         password: "",
+        password_confirmation: "",
         photo: null, // URL de la photo
       },
+      imageUrl: defaultAvatar,
+      profilePhotoObjectUrl: null,
       selectedFile: null, // Fichier sélectionné
     };
+  },
+  beforeUnmount() {
+    releaseProfilePhoto(this.profilePhotoObjectUrl);
   },
   computed: {
     role() {
@@ -182,14 +201,22 @@ export default {
           this.profile.email = userData.email;
           this.profile.telephone = userData.telephone;
           this.profile.adresse = userData.adresse;
-          this.imageUrl = urlImage + `${userData.photo}`; // Défini imageUrl ici               
+          releaseProfilePhoto(this.profilePhotoObjectUrl);
+          this.profilePhotoObjectUrl = null;
+          if (userData.photo) {
+            try {
+              this.profilePhotoObjectUrl = await loadProfilePhoto(userData.id);
+              this.imageUrl = this.profilePhotoObjectUrl;
+            } catch {
+              this.imageUrl = defaultAvatar;
+            }
+          } else {
+            this.imageUrl = defaultAvatar;
+          }
           // this.profile.photo = userData.photo; // Ajoutez si nécessaire
         }
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des données utilisateur",
-          error
-        );
+        this.imageUrl = "/src/assets/images/profil.jpg";
       }
     },
     // Gestion du téléchargement de fichier
@@ -204,8 +231,11 @@ export default {
       formData.append("email", this.profile.email);
       formData.append("telephone", this.profile.telephone);
       formData.append("adresse", this.profile.adresse);
-      formData.append("old_password", this.profile.old_password);
-      formData.append("password", this.profile.password);
+      if (this.profile.password) {
+        formData.append("old_password", this.profile.old_password);
+        formData.append("password", this.profile.password);
+        formData.append("password_confirmation", this.profile.password_confirmation);
+      }
 
       // Ajout de la photo si elle est sélectionnée
       if (this.selectedFile) {
@@ -213,7 +243,14 @@ export default {
       }
 
       try {
-        await authService.profil(formData);
+        const result = await authService.profil(formData);
+        if (result.password_changed) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("role");
+          localStorage.removeItem("user");
+          await this.$router.replace({ name: "login" });
+          return;
+        }
         Swal.fire({
           title: "Succès!",
           text: "Profil mis à jour avec succès !",
@@ -222,7 +259,11 @@ export default {
         });
         window.location.reload();
       } catch (error) {
-        console.error("Erreur lors de la mise à jour du profil:", error);
+        Swal.fire({
+          title: "Mise à jour impossible",
+          text: "Vérifiez les champs et réessayez.",
+          icon: "error",
+        });
       }
     },
   },

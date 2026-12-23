@@ -9,6 +9,24 @@ const router = createRouter({
       component: () => import('@/views/auth/Login.vue')
     },
     {
+      path: '/activate-account',
+      name: 'activate-account',
+      component: () => import('@/views/auth/AccountLifecycle.vue'),
+      props: { mode: 'activate' }
+    },
+    {
+      path: '/forgot-password',
+      name: 'forgot-password',
+      component: () => import('@/views/auth/AccountLifecycle.vue'),
+      props: { mode: 'forgot' }
+    },
+    {
+      path: '/reset-password',
+      name: 'reset-password',
+      component: () => import('@/views/auth/AccountLifecycle.vue'),
+      props: { mode: 'reset' }
+    },
+    {
       path: '/assistant-patiente',
       alias: '/assistant',
       name: 'assistant-patiente',

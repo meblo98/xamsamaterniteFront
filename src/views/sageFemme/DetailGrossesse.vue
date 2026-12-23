@@ -861,10 +861,7 @@ export default {
           (a, b) => new Date(a.date_rv) - new Date(b.date_rv)
         );
       } catch (error) {
-        console.error(
-          "Erreur lors de la récupération des rendez-vous :",
-          error
-        );
+        void 0;
       }
     },
     addAccouchementModal() {
@@ -933,7 +930,7 @@ export default {
         this.isModalVisible = false;
         window.location.reload();
       } catch (error) {
-        console.error("Erreur lors de l'ajout de la consultation :", error);
+        void 0;
       }
     },
     async editConsultation(consultation) {
@@ -1057,7 +1054,7 @@ export default {
       this.isEditing = !this.isEditing;
       if (!this.isEditing) {
         await this.editAccouchement(this.accouchement);
-        console.log("Données sauvegardées :", this.accouchement);
+        void 0;
       }
     },
     handleFileUpload(event, fieldName) {
@@ -1106,7 +1103,7 @@ export default {
 
         // Réinitialisez le formulaire après l'ajout
       } catch (error) {
-        console.error("Erreur lors de l'ajout du conseil :", error);
+        void 0;
         Swal.fire({
           title: "Erreur lors de l'ajout du conseil !",
           icon: "error",
@@ -1129,7 +1126,7 @@ export default {
     },
 
     async editConseil(conseil) {
-      console.log(conseil.id);
+      void 0;
 
       try {
         await conseilService.updateConseil(conseil.id, this.conseil);

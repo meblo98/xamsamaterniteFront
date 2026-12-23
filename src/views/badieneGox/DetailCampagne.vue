@@ -64,7 +64,7 @@ import urlImage from "@/services/imageUrl";
           this.imageUrl = urlImage + `${this.campagne.image}`; // Défini imageUrl ici     
              
         } catch (error) {
-          console.error("Erreur lors de la récupération des détails de la campagne:", error);
+          void 0;
           this.imageUrl = "/src/assets/images/campagne.jpg"; // Image par défaut en cas d'erreur
         }
       },

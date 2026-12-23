@@ -22,7 +22,8 @@ export default {
     return {
       message: "",
       language: "fr",
-      consent: false,
+      aiConsent: false,
+      keepHistory: false,
       loading: false,
       error: "",
       listening: false,
@@ -49,8 +50,20 @@ export default {
       globalThis.crypto?.randomUUID?.() || String(Date.now());
   },
   mounted() {
+    this.keepHistory =
+      localStorage.getItem("samasante-ai-history-consent") === "true";
     this.loadHistory();
     this.scrollToLatest();
+  },
+  watch: {
+    keepHistory(value) {
+      localStorage.setItem("samasante-ai-history-consent", String(value));
+      if (value) {
+        this.loadHistory();
+      } else {
+        localStorage.removeItem("samasante-ai-history");
+      }
+    },
   },
   methods: {
     async submitMessage() {
@@ -58,9 +71,9 @@ export default {
       if (!text || this.loading) {
         return;
       }
-      if (!this.consent) {
+      if (!this.aiConsent) {
         this.error =
-          "Veuillez accepter l'utilisation de vos échanges pour continuer.";
+          "Veuillez accepter le traitement de la demande par l'assistant IA pour continuer.";
         return;
       }
 
@@ -98,6 +111,9 @@ export default {
       }
     },
     loadHistory() {
+      if (!this.keepHistory) {
+        return;
+      }
       try {
         const history = JSON.parse(
           localStorage.getItem("samasante-ai-history") || "[]",
@@ -110,7 +126,7 @@ export default {
       }
     },
     saveHistory() {
-      if (this.consent) {
+      if (this.keepHistory) {
         localStorage.setItem(
           "samasante-ai-history",
           JSON.stringify(this.messages),
@@ -131,17 +147,20 @@ export default {
         return;
       }
 
+      const recognitionLanguage = {
+        fr: "fr-FR",
+        wo: "wo-SN",
+      }[this.language];
+      if (!recognitionLanguage) {
+        this.error =
+          "La saisie vocale n'est pas encore disponible pour cette langue.";
+        return;
+      }
+
       this.error = "";
       const recognition = new SpeechRecognition();
       this.recognition = recognition;
-      recognition.lang = {
-        fr: "fr-FR",
-        wo: "wo-SN",
-        pulaar: "fr-FR",
-        serere: "fr-FR",
-        diola: "fr-FR",
-        mandingue: "fr-FR",
-      }[this.language];
+      recognition.lang = recognitionLanguage;
       recognition.interimResults = false;
       recognition.continuous = false;
 
@@ -167,9 +186,12 @@ export default {
       if (!("speechSynthesis" in window)) {
         return;
       }
+      if (this.language !== "fr") {
+        return;
+      }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = this.language === "wo" ? "wo-SN" : "fr-FR";
+      utterance.lang = "fr-FR";
       window.speechSynthesis.speak(utterance);
     },
     useSuggestion(text) {
@@ -279,8 +301,12 @@ export default {
 
         <div class="assistant-footer">
           <label class="consent">
-            <input v-model="consent" type="checkbox" />
-            <span>Conserver cet historique sur cet appareil</span>
+            <input v-model="aiConsent" type="checkbox" />
+            <span>J’accepte le traitement de ma demande par l’assistant IA</span>
+          </label>
+          <label class="consent">
+            <input v-model="keepHistory" type="checkbox" />
+            <span>Enregistrer l’historique sur cet appareil (facultatif)</span>
           </label>
 
           <p v-if="error" class="error">{{ error }}</p>
@@ -300,7 +326,7 @@ export default {
               type="submit"
               class="send-button"
               aria-label="Envoyer"
-              :disabled="loading || !consent"
+              :disabled="loading || !aiConsent"
             >
               <font-awesome-icon :icon="faPaperPlane" />
             </button>
@@ -309,7 +335,7 @@ export default {
               type="button"
               :class="['voice-button', { listening }]"
               aria-label="Parler à l'assistant"
-              :disabled="loading"
+              :disabled="loading || !aiConsent"
               @click="toggleVoice"
             >
               <font-awesome-icon :icon="listening ? faStop : faMicrophone" />

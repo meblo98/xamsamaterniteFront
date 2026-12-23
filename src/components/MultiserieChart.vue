@@ -76,7 +76,7 @@ export default {
 
                 this.regrouperEnfantsParTrancheDAge();
             } catch (error) {
-                console.error("Erreur lors de la récupération des enfants:", error);
+                void 0;
             }
         },
         regrouperEnfantsParTrancheDAge() {

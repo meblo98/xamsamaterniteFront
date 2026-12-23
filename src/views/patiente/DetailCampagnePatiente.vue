@@ -56,7 +56,7 @@ export default {
         this.campagne = response.campagne;
         this.imageUrl = this.campagne.image ? urlImage + `${this.campagne.image}` : "/src/assets/images/women.svg";
       } catch (error) {
-        console.error("Erreur lors de la récupération des détails de la campagne:", error);
+        void 0;
         this.imageUrl = "/src/assets/images/campagne.jpg"; // Image par défaut en cas d'erreur
       }
     },

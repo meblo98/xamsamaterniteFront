@@ -224,7 +224,7 @@
 
 <script>
 import authService from "@/services/authService";
-import urlImage from "@/services/imageUrl";
+import { loadProfilePhoto, releaseProfilePhoto } from "@/services/profilePhotoService";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import {
   faBullhorn,
@@ -259,6 +259,7 @@ export default {
       profileMenuOpen: false,
       notificationMenuOpen: false,
       imageUrl: "",
+      profilePhotoObjectUrl: null,
       faChevronDown,
       faBell,
       faBellSlash,
@@ -329,6 +330,7 @@ export default {
   },
   beforeUnmount() {
     document.removeEventListener("click", this.closeHeaderMenus);
+    releaseProfilePhoto(this.profilePhotoObjectUrl);
   },
   methods: {
     logout() {
@@ -371,7 +373,17 @@ export default {
 
         if (userData) {
           this.userData = userData;
-          this.imageUrl = urlImage + `${userData.photo}`; // Défini imageUrl ici
+          releaseProfilePhoto(this.profilePhotoObjectUrl);
+          this.profilePhotoObjectUrl = null;
+          this.imageUrl = this.defaultAvatar;
+          if (userData.photo) {
+            try {
+              this.profilePhotoObjectUrl = await loadProfilePhoto(userData.id);
+              this.imageUrl = this.profilePhotoObjectUrl;
+            } catch {
+              this.imageUrl = this.defaultAvatar;
+            }
+          }
         }
       } catch (error) {
         // console.error(

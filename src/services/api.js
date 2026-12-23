@@ -1,21 +1,23 @@
 import axios from 'axios';
 
-// Récupérer le token depuis le localStorage
-const token = localStorage.getItem('token');
-
 // Créer une instance axios
 const apiClient = axios.create({
-    // baseURL: 'https://certif.lomouhamedelbachir.simplonfabriques.com/api',
-  baseURL: 'http://127.0.0.1:8000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api',
   withCredentials: false,
   headers: {
-    'Accept': 'application/json',
-    'Authorization': `Bearer ${token}` // Ajouter le token JWT ici
+    'Accept': 'application/json'
   }
 });
 
 // Intercepteur pour définir dynamiquement le Content-Type
 apiClient.interceptors.request.use(config => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  } else {
+    delete config.headers.Authorization;
+  }
+
   // Vérifier si les données sont de type FormData
   if (config.data instanceof FormData) {
     config.headers['Content-Type'] = 'multipart/form-data';

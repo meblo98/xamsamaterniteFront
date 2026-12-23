@@ -182,7 +182,7 @@ export default {
         const response = await campagneService.getCampagnes();
         this.campaigns = response;
       } catch (error) {
-        console.error("Erreur lors de la récupération des campagnes:", error);
+        void 0;
       }
     },
 
@@ -194,7 +194,7 @@ export default {
           ? response
           : response.mes_conseils || [];
       } catch (error) {
-        console.error("Erreur lors de la récupération des conseil:", error);
+        void 0;
       }
     },
     formatDate(date) {
